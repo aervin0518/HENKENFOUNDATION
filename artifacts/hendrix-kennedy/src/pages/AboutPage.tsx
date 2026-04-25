@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ShieldCheck, Quote, MapPin } from "lucide-react";
 import founderPortrait from "@assets/IMG_9175_1777134807246.JPG";
 import founderCasual from "@assets/IMG_9173_1777134807245.JPG";
-import founderStanding from "@assets/IMG_9179_1777134807247.JPG";
+import founderStanding from "@assets/Screenshot_20250628_122546_Photos.jpg";
 import communityPhoto1 from "@assets/20250405_090244_1777142522268.jpg";
 import communityPhoto2 from "@assets/20250405_090256_1777142522269.jpg";
 import communityPhoto3 from "@assets/20250405_090309_1777142522269.jpg";
@@ -124,7 +124,7 @@ export default function AboutPage() {
                 <div className="rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[3/4]">
                   <img
                     src={founderStanding}
-                    alt="Angela Hendrix standing"
+                    alt="Angela Hendrix, Founder of the Hendrix-Kennedy Foundation"
                     className="w-full h-full object-cover object-center"
                   />
                 </div>
