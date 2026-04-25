@@ -1,9 +1,21 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, Leaf, HeartHandshake, HandHeart, GraduationCap, Users, ArrowRight } from "lucide-react";
+import { ShieldCheck, Leaf, HeartHandshake, HandHeart, GraduationCap, Users, ArrowRight, Play, Pause } from "lucide-react";
+import photo1 from "@assets/IMG_9171_1777134807244.JPG";
+import photo2 from "@assets/IMG_9172_1777134807244.JPG";
+import photo3 from "@assets/IMG_9174_1777134807245.JPG";
+import photo4 from "@assets/IMG_9176_1777134807246.JPG";
+import photo5 from "@assets/IMG_9177_1777134807246.JPG";
+import photo6 from "@assets/IMG_9178_1777134807247.JPG";
+import photo7 from "@assets/IMG_9179_1777134807247.JPG";
+import photo8 from "@assets/IMG_9180_1777134807248.JPG";
+import photo9 from "@assets/IMG_9181_1777134807248.JPG";
+import video1 from "@assets/video-1777134092-1_1777134641245.mp4";
+import video2 from "@assets/video-1777134199-1_1777134641245.mp4";
+import video3 from "@assets/video-1777134199-1_1777134807248.mp4";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -18,6 +30,58 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 );
 
 const values = ["Compassion", "Empowerment", "Integrity", "Community", "Transformation", "Hope"];
+
+const galleryPhotos = [
+  { src: photo1, alt: "Hendrix-Kennedy Foundation community outreach" },
+  { src: photo2, alt: "Angela Hendrix at a foundation event" },
+  { src: photo3, alt: "Foundation program in action" },
+  { src: photo4, alt: "Community support services" },
+  { src: photo5, alt: "Women empowerment session" },
+  { src: photo6, alt: "Youth enrichment program" },
+  { src: photo7, alt: "Angela Hendrix, Founder" },
+  { src: photo8, alt: "Life skills workshop" },
+  { src: photo9, alt: "Foundation community gathering" },
+];
+
+function VideoCard({ src, label }: { src: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = () => {
+    if (!ref.current) return;
+    if (playing) {
+      ref.current.pause();
+      setPlaying(false);
+    } else {
+      ref.current.play();
+      setPlaying(true);
+    }
+  };
+
+  return (
+    <div className="relative rounded-[2rem] overflow-hidden shadow-xl bg-stone-900 aspect-[9/16] cursor-pointer group" onClick={toggle}>
+      <video
+        ref={ref}
+        src={src}
+        className="w-full h-full object-cover"
+        loop
+        playsInline
+        onEnded={() => setPlaying(false)}
+      />
+      <div className={`absolute inset-0 bg-stone-950/40 flex items-center justify-center transition-opacity duration-300 ${playing ? "opacity-0 group-hover:opacity-100" : "opacity-100"}`}>
+        <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center">
+          {playing
+            ? <Pause className="w-7 h-7 text-white" />
+            : <Play className="w-7 h-7 text-white ml-1" />
+          }
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 px-5 py-4 bg-gradient-to-t from-stone-950/80 to-transparent">
+        <p className="text-white text-sm font-medium">{label}</p>
+      </div>
+    </div>
+  );
+}
 
 const serviceAreas = [
   {
@@ -163,6 +227,54 @@ export default function HomePage() {
                 </Link>
               </FadeIn>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn className="text-center max-w-3xl mx-auto mb-16">
+            <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">Our Community</p>
+            <h2 className="text-4xl md:text-5xl font-serif">Moments that matter.</h2>
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+              Real people. Real impact. A glimpse into the work we do every day.
+            </p>
+          </FadeIn>
+          <div className="columns-2 md:columns-3 gap-4 space-y-4">
+            {galleryPhotos.map((photo, i) => (
+              <FadeIn key={i} delay={i * 0.06}>
+                <div className="break-inside-avoid rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-stone-950 text-stone-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn className="text-center max-w-3xl mx-auto mb-16">
+            <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">See Us in Action</p>
+            <h2 className="text-4xl md:text-5xl font-serif">Watch our work come to life.</h2>
+            <p className="mt-6 text-lg text-stone-400 leading-relaxed">
+              Click any video to play — see firsthand how the Hendrix-Kennedy Foundation is changing lives in our community.
+            </p>
+          </FadeIn>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <FadeIn delay={0.1}>
+              <VideoCard src={video1} label="Foundation Outreach" />
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <VideoCard src={video2} label="Community Programs" />
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <VideoCard src={video3} label="Women & Family Empowerment" />
+            </FadeIn>
           </div>
         </div>
       </section>
