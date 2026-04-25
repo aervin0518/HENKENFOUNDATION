@@ -157,7 +157,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-xs uppercase tracking-widest text-stone-500 mb-4 font-semibold">Contact</p>
               <ul className="space-y-2 text-sm">
                 <li>info@hendrixkennedyfoundation.org</li>
-                <li>(555) 555-5555</li>
+                <li>+1 (832) 229-4255</li>
                 <li>9490 FM 1960 Bypass Rd W, Ste 200/300</li>
                 <li>Humble, TX 77338</li>
               </ul>

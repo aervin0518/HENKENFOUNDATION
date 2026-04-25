@@ -34,7 +34,7 @@ export default function ContactPage() {
           <div className="space-y-6 text-foreground mb-12">
             {[
               { icon: <Mail className="w-5 h-5" />, text: "info@hendrixkennedyfoundation.org" },
-              { icon: <Phone className="w-5 h-5" />, text: "(555) 555-5555" },
+              { icon: <Phone className="w-5 h-5" />, text: "+1 (832) 229-4255" },
               { icon: <MapPin className="w-5 h-5" />, text: "9490 Farm to Market 1960 Bypass Rd W\nSte 200/300, Humble, TX 77338" },
             ].map(({ icon, text }) => (
               <div key={text} className="flex items-start gap-4 group">
