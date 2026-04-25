@@ -1,4 +1,5 @@
 import React from "react";
+import heroImage from "@assets/FB_IMG_1731855813844_1777142747263.jpg";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -52,9 +53,9 @@ export default function HomePage() {
       <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-stone-900 text-stone-50">
         <div className="absolute inset-0 z-0">
           <img
-            src={`${import.meta.env.BASE_URL}hero.png`}
-            alt="Community members helping each other"
-            className="w-full h-full object-cover opacity-40 mix-blend-overlay"
+            src={heroImage}
+            alt="Angela Hendrix speaking at a foundation anniversary event"
+            className="w-full h-full object-cover opacity-50 mix-blend-overlay"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-transparent" />
         </div>
