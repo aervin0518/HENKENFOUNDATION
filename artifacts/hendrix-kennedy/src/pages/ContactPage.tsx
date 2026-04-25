@@ -35,13 +35,13 @@ export default function ContactPage() {
             {[
               { icon: <Mail className="w-5 h-5" />, text: "info@hendrixkennedyfoundation.org" },
               { icon: <Phone className="w-5 h-5" />, text: "(555) 555-5555" },
-              { icon: <MapPin className="w-5 h-5" />, text: "Humble, Texas • Arkansas Outreach" },
+              { icon: <MapPin className="w-5 h-5" />, text: "9490 Farm to Market 1960 Bypass Rd W\nSte 200/300, Humble, TX 77338" },
             ].map(({ icon, text }) => (
-              <div key={text} className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200">
+              <div key={text} className="flex items-start gap-4 group">
+                <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200 shrink-0 mt-0.5">
                   {icon}
                 </div>
-                <span className="font-medium">{text}</span>
+                <span className="font-medium whitespace-pre-line">{text}</span>
               </div>
             ))}
           </div>
