@@ -6,9 +6,9 @@ import { ShieldCheck, Quote, MapPin } from "lucide-react";
 import founderPortrait from "@assets/IMG_9175_1777134807246.JPG";
 import founderCasual from "@assets/IMG_9173_1777134807245.JPG";
 import founderStanding from "@assets/IMG_9179_1777134807247.JPG";
-import communityPhoto1 from "@assets/IMG_9171_1777134807244.JPG";
-import communityPhoto2 from "@assets/IMG_9172_1777134807244.JPG";
-import communityPhoto3 from "@assets/IMG_9174_1777134807245.JPG";
+import communityPhoto1 from "@assets/image_search/community_support.jpg";
+import communityPhoto2 from "@assets/image_search/family_outreach.jpg";
+import communityPhoto3 from "@assets/image_search/women_empowerment.jpg";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -146,7 +146,7 @@ export default function AboutPage() {
                 <div className="rounded-[2rem] overflow-hidden shadow-lg aspect-[4/3] hover:shadow-xl transition-shadow duration-300">
                   <img
                     src={src}
-                    alt={`Hendrix-Kennedy Foundation community outreach ${i + 1}`}
+                    alt={["Volunteers at a Hispanic community food pantry", "Latino family receiving community support", "Hispanic women in an empowerment workshop"][i]}
                     className="w-full h-full object-cover"
                   />
                 </div>
