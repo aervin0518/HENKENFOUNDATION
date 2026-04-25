@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Hendrix-Kennedy Foundation"
+version = "1.0.0"
+id = "artifacts/hendrix-kennedy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23755
+
+[services.development]
+run = "pnpm --filter @workspace/hendrix-kennedy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hendrix-kennedy", "run", "build" ]
+publicDir = "artifacts/hendrix-kennedy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23755"
+BASE_PATH = "/"
