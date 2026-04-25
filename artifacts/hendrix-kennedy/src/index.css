@@ -57,37 +57,37 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* Stone/Warm neutral backgrounds */
-  --background: 40 33% 98%; /* stone-50 */
-  --foreground: 24 10% 10%; /* stone-950 */
+  /* Neutral white/stone backgrounds */
+  --background: 40 20% 98%;
+  --foreground: 0 0% 8%; /* near-black */
   
   --card: 0 0% 100%;
-  --card-foreground: 24 10% 10%;
-  --card-border: 40 10% 90%; /* stone-200 */
+  --card-foreground: 0 0% 8%;
+  --card-border: 40 10% 90%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 24 10% 10%;
+  --popover-foreground: 0 0% 8%;
   --popover-border: 40 10% 90%;
 
-  /* Forest/Emerald Greens */
-  --primary: 153 60% 25%; /* emerald-800 */
-  --primary-foreground: 0 0% 100%;
+  /* Gold brand primary */
+  --primary: 43 70% 40%; /* rich gold */
+  --primary-foreground: 0 0% 100%; /* white text on gold */
   
-  --secondary: 40 15% 90%; /* stone-200 */
-  --secondary-foreground: 24 10% 10%;
+  --secondary: 40 10% 92%;
+  --secondary-foreground: 0 0% 8%;
 
-  --muted: 40 15% 90%;
-  --muted-foreground: 25 5% 45%; /* stone-500 */
+  --muted: 40 10% 92%;
+  --muted-foreground: 0 0% 42%;
 
-  --accent: 153 60% 95%; /* emerald-50 */
-  --accent-foreground: 153 60% 25%; /* emerald-800 */
+  --accent: 43 60% 94%; /* light gold tint */
+  --accent-foreground: 43 70% 30%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 40 10% 90%; /* stone-200 */
-  --input: 40 10% 90%;
-  --ring: 153 60% 25%;
+  --border: 40 10% 88%;
+  --input: 40 10% 88%;
+  --ring: 43 70% 40%;
 
   --app-font-sans: 'DM Sans', sans-serif;
   --app-font-serif: 'Fraunces', serif;
@@ -120,24 +120,24 @@
   --popover-foreground: 40 33% 98%;
   --popover-border: 24 10% 20%;
 
-  --primary: 153 60% 40%;
-  --primary-foreground: 24 10% 10%;
+  --primary: 43 70% 55%; /* brighter gold for dark bg */
+  --primary-foreground: 0 0% 8%;
 
-  --secondary: 24 10% 20%;
-  --secondary-foreground: 40 33% 98%;
+  --secondary: 0 0% 18%;
+  --secondary-foreground: 0 0% 95%;
 
-  --muted: 24 10% 20%;
-  --muted-foreground: 40 10% 70%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 60%;
 
-  --accent: 153 60% 20%;
-  --accent-foreground: 153 60% 90%;
+  --accent: 43 50% 20%;
+  --accent-foreground: 43 70% 80%;
 
   --destructive: 0 62% 30%;
-  --destructive-foreground: 40 33% 98%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 24 10% 20%;
-  --input: 24 10% 25%;
-  --ring: 153 60% 40%;
+  --border: 0 0% 22%;
+  --input: 0 0% 25%;
+  --ring: 43 70% 55%;
 }
 
 @layer base {

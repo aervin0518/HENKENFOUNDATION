@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Link, useRoute, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import logoBlack from "@assets/henken_logo_png_blk_1777149665568.jpg";
+import logoWhite from "@assets/henken_logo_blk_bkgd_1777149665566.png";
 
 const navLinks = [
   { label: "Mission", href: "/mission" },
@@ -71,11 +73,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" onClick={closeMobile}>
             <span className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-12 h-12 rounded-xl bg-primary text-primary-foreground grid place-items-center font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition-transform duration-200">
-                HK
-              </div>
+              <img
+                src={logoBlack}
+                alt="Hendrix-Kennedy Foundation"
+                className="h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              />
               <div className="leading-tight hidden sm:block">
-                <p className="font-serif font-bold text-lg text-foreground">Hendrix-Kennedy Foundation</p>
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Helping People Heal, Build, and Rise</p>
               </div>
             </span>
@@ -128,7 +131,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-3 gap-10 mb-10">
             <div>
-              <p className="font-serif text-lg text-stone-100 mb-2">Hendrix-Kennedy Foundation</p>
+              <img
+                src={logoWhite}
+                alt="Hendrix-Kennedy Foundation"
+                className="h-20 w-auto object-contain mb-3"
+              />
               <p className="text-sm uppercase tracking-wider text-stone-500">Helping People Heal, Build, and Rise</p>
             </div>
             <div>

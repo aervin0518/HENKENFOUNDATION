@@ -23,25 +23,25 @@ const serviceAreas = [
     icon: <HandHeart className="w-8 h-8" />,
     title: "Community Support Services",
     items: ["Food assistance", "Clothing assistance", "Emergency resource referrals", "Holiday outreach programs"],
-    color: "bg-emerald-50 text-emerald-700",
+    color: "bg-amber-50 text-amber-800",
   },
   {
     icon: <GraduationCap className="w-8 h-8" />,
     title: "Education & Life Skills",
     items: ["Financial literacy", "Job readiness & resume help", "Interview preparation", "Personal development workshops"],
-    color: "bg-blue-50 text-blue-700",
+    color: "bg-stone-100 text-stone-700",
   },
   {
     icon: <HeartHandshake className="w-8 h-8" />,
     title: "Women & Family Empowerment",
     items: ["Confidence rebuilding", "Trauma recovery support referrals", "Leadership development", "Mentorship opportunities"],
-    color: "bg-rose-50 text-rose-700",
+    color: "bg-amber-100 text-amber-900",
   },
   {
     icon: <Users className="w-8 h-8" />,
     title: "Youth & Community Enrichment",
     items: ["Character development", "Leadership training", "Community service initiatives"],
-    color: "bg-amber-50 text-amber-700",
+    color: "bg-stone-800 text-amber-400",
   },
 ];
 
