@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { ShieldCheck, Quote, MapPin } from "lucide-react";
 import founderPortrait from "@assets/IMG_9175_1777134807246.JPG";
 import founderCasual from "@assets/IMG_9173_1777134807245.JPG";
+import founderStanding from "@assets/IMG_9179_1777134807247.JPG";
+import communityPhoto1 from "@assets/IMG_9171_1777134807244.JPG";
+import communityPhoto2 from "@assets/IMG_9172_1777134807244.JPG";
+import communityPhoto3 from "@assets/IMG_9174_1777134807245.JPG";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -89,31 +93,65 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-accent/30">
+      <section className="py-24 bg-accent/30">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-5 gap-12 items-center">
-            <FadeIn className="lg:col-span-2">
-              <div className="rounded-[2rem] overflow-hidden shadow-xl aspect-square max-w-sm mx-auto">
-                <img
-                  src={founderCasual}
-                  alt="Angela Hendrix, Founder"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.15} className="lg:col-span-3">
-              <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Leadership</p>
-              <h2 className="text-3xl md:text-4xl font-serif mb-5">Led by someone who understands the journey.</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Angela Hendrix founded the Hendrix-Kennedy Foundation with a vision born from lived experience and a deep calling to serve. She built this organization to be exactly what she knew communities needed — practical, dignified, and rooted in genuine care.
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <FadeIn delay={0.1} className="order-2 lg:order-1">
+              <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">Meet the Founder</p>
+              <h2 className="text-3xl md:text-4xl font-serif mb-6">Angela Hendrix</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-5">
+                Angela Hendrix is the Founder and Executive Director of the Hendrix-Kennedy Foundation, a 501(c)(3) nonprofit organization dedicated to helping individuals and families move from crisis into lasting stability.
               </p>
-              <div className="flex items-center gap-4 pt-4 border-t border-border/50">
+              <p className="text-lg text-muted-foreground leading-relaxed mb-5">
+                Driven by a deep calling to serve, Angela built the foundation on the belief that every person — regardless of their circumstances — deserves access to practical resources, compassionate support, and real opportunities for growth. Her vision was shaped by firsthand understanding of the challenges facing underserved communities, and a conviction that dignity and transformation go hand in hand.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                Under her leadership, the foundation has grown to serve families across Texas and Arkansas, offering programs in community support, education, women and family empowerment, and youth enrichment. Angela leads with both heart and purpose — meeting people where they are while walking alongside them toward something better.
+              </p>
+              <div className="flex items-center gap-4 pt-6 border-t border-border/50">
+                <div className="w-12 h-12 rounded-full overflow-hidden shadow-md shrink-0">
+                  <img src={founderCasual} alt="Angela Hendrix" className="w-full h-full object-cover object-top" />
+                </div>
                 <div>
                   <p className="font-serif font-semibold text-foreground">Angela Hendrix</p>
                   <p className="text-sm text-muted-foreground">Founder & Executive Director, Hendrix-Kennedy Foundation</p>
                 </div>
               </div>
             </FadeIn>
+
+            <FadeIn className="order-1 lg:order-2">
+              <div className="relative">
+                <div className="rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[3/4]">
+                  <img
+                    src={founderStanding}
+                    alt="Angela Hendrix standing"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-background">
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">Our Work in Action</p>
+            <h2 className="text-3xl md:text-4xl font-serif">Serving our community, every day.</h2>
+          </FadeIn>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[communityPhoto1, communityPhoto2, communityPhoto3].map((src, i) => (
+              <FadeIn key={i} delay={i * 0.1}>
+                <div className="rounded-[2rem] overflow-hidden shadow-lg aspect-[4/3] hover:shadow-xl transition-shadow duration-300">
+                  <img
+                    src={src}
+                    alt={`Hendrix-Kennedy Foundation community outreach ${i + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>

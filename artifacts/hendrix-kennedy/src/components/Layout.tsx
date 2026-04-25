@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useRoute, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Mission", href: "/mission" },
@@ -10,14 +11,13 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-function NavLink({ href, label }: { href: string; label: string }) {
+function NavLink({ href, label, onClick }: { href: string; label: string; onClick?: () => void }) {
   const [isActive] = useRoute(href);
   return (
-    <Link href={href}>
+    <Link href={href} onClick={onClick}>
       <span
         className={`
           relative py-1 text-sm font-medium transition-colors duration-200 cursor-pointer
-          group-hover:text-primary
           ${isActive ? "text-primary" : "text-muted-foreground hover:text-primary"}
         `}
       >
@@ -34,22 +34,42 @@ function NavLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function NavLinkWrapper({ href, label }: { href: string; label: string }) {
+function NavLinkWrapper({ href, label, onClick }: { href: string; label: string; onClick?: () => void }) {
   return (
     <span className="group relative inline-block">
-      <NavLink href={href} label={label} />
+      <NavLink href={href} label={label} onClick={onClick} />
     </span>
   );
 }
 
+function MobileNavLink({ href, label, onClick }: { href: string; label: string; onClick: () => void }) {
+  const [isActive] = useRoute(href);
+  return (
+    <Link href={href} onClick={onClick}>
+      <span
+        className={`block py-3 px-4 rounded-xl text-base font-medium transition-colors duration-200 cursor-pointer ${
+          isActive
+            ? "bg-primary/10 text-primary"
+            : "text-foreground hover:bg-accent hover:text-primary"
+        }`}
+      >
+        {label}
+      </span>
+    </Link>
+  );
+}
+
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
+
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans flex flex-col">
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/">
+          <Link href="/" onClick={closeMobile}>
             <span className="flex items-center gap-3 group cursor-pointer">
               <div className="w-12 h-12 rounded-xl bg-primary text-primary-foreground grid place-items-center font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition-transform duration-200">
                 HK
@@ -67,12 +87,37 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <Link href="/donate">
-            <Button className="rounded-full shadow-sm font-semibold px-6 hover:scale-105 transition-transform duration-200">
-              Give / Partner
-            </Button>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/donate" className="hidden sm:block">
+              <Button className="rounded-full shadow-sm font-semibold px-6 hover:scale-105 transition-transform duration-200">
+                Give / Partner
+              </Button>
+            </Link>
+
+            <button
+              className="lg:hidden p-2 rounded-xl hover:bg-accent transition-colors duration-200"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
+
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
+            <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <MobileNavLink key={link.href} href={link.href} label={link.label} onClick={closeMobile} />
+              ))}
+              <Link href="/donate" onClick={closeMobile}>
+                <Button className="mt-3 w-full rounded-full font-semibold">
+                  Give / Partner
+                </Button>
+              </Link>
+            </nav>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">
