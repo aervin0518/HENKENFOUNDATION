@@ -1,10 +1,10 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { HeartHandshake, HandHeart, GraduationCap, Users, ArrowRight, Play, Pause } from "lucide-react";
-import speakingVideo from "@assets/video-1777134199-1_1777134641245.mp4";
+import { HeartHandshake, HandHeart, GraduationCap, Users, ArrowRight } from "lucide-react";
+import angelaEvent from "@assets/FB_IMG_1725498350753_1777143370938.jpg";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -45,48 +45,6 @@ const serviceAreas = [
   },
 ];
 
-function VideoPlayer({ src }: { src: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  const toggle = () => {
-    if (!ref.current) return;
-    if (playing) {
-      ref.current.pause();
-      setPlaying(false);
-    } else {
-      ref.current.play();
-      setPlaying(true);
-    }
-  };
-
-  return (
-    <div
-      className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-stone-900 aspect-[9/16] max-w-sm mx-auto cursor-pointer group"
-      onClick={toggle}
-    >
-      <video
-        ref={ref}
-        src={src}
-        className="w-full h-full object-cover"
-        playsInline
-        onEnded={() => setPlaying(false)}
-      />
-      <div
-        className={`absolute inset-0 bg-stone-950/50 flex items-center justify-center transition-opacity duration-300 ${
-          playing ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-        }`}
-      >
-        <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center hover:bg-white/30 transition-colors duration-200">
-          {playing
-            ? <Pause className="w-8 h-8 text-white" />
-            : <Play className="w-8 h-8 text-white ml-1" />
-          }
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function ServicesPage() {
   return (
@@ -148,7 +106,13 @@ export default function ServicesPage() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <VideoPlayer src={speakingVideo} />
+              <div className="rounded-[2rem] overflow-hidden shadow-2xl aspect-[3/4] max-w-sm mx-auto">
+                <img
+                  src={angelaEvent}
+                  alt="Angela Hendrix at a community event"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
             </FadeIn>
           </div>
         </div>
