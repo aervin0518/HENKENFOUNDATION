@@ -10,9 +10,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { 
   HeartHandshake, HandHeart, GraduationCap, Users, 
-  Shirt, Utensils, ArrowRight, Mail, Phone, MapPin, 
-  ShieldCheck, Leaf
+  ArrowRight, Mail, Phone, MapPin, 
+  ShieldCheck, Leaf, Quote
 } from "lucide-react";
+import founderPortrait from "@assets/IMG_9175_1777134807246.JPG";
+import founderCasual from "@assets/IMG_9173_1777134807245.JPG";
 
 const queryClient = new QueryClient();
 
@@ -234,40 +236,78 @@ function Home() {
           </div>
         </section>
 
+        <section className="py-20 bg-accent/30">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid lg:grid-cols-5 gap-12 items-center">
+              <FadeIn className="lg:col-span-2">
+                <div className="rounded-[2rem] overflow-hidden shadow-xl aspect-square max-w-sm mx-auto">
+                  <img
+                    src={founderCasual}
+                    alt="Angela Hendrix, Founder"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </FadeIn>
+              <FadeIn delay={0.15} className="lg:col-span-3">
+                <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Leadership</p>
+                <h2 className="text-3xl md:text-4xl font-serif mb-5">Led by someone who understands the journey.</h2>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                  Angela Hendrix founded the Hendrix-Kennedy Foundation with a vision born from lived experience and a deep calling to serve. She built this organization to be exactly what she knew communities needed — practical, dignified, and rooted in genuine care.
+                </p>
+                <div className="flex items-center gap-4 pt-4 border-t border-border/50">
+                  <div>
+                    <p className="font-serif font-semibold text-foreground">Angela Hendrix</p>
+                    <p className="text-sm text-muted-foreground">Founder & Executive Director, Hendrix-Kennedy Foundation</p>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
             <FadeIn>
-              <div className="rounded-[2.5rem] bg-stone-100 p-8 md:p-12 shadow-inner border border-border">
-                <div className="space-y-8 text-center">
-                  <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 text-primary grid place-items-center">
-                    <HeartHandshake className="w-10 h-10" />
-                  </div>
-                  <p className="font-serif text-2xl italic text-foreground/80 leading-relaxed">
-                    "Meeting immediate needs while cultivating long-term transformation through service, support, and opportunity."
-                  </p>
-                  <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border">
-                    <div>
-                      <p className="font-serif text-3xl text-primary font-bold">501(c)3</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mt-2">Status</p>
-                    </div>
-                    <div>
-                      <p className="font-serif text-3xl text-primary font-bold">4</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mt-2">Service Areas</p>
-                    </div>
-                    <div>
-                      <p className="font-serif text-3xl text-primary font-bold">6</p>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mt-2">Core Values</p>
-                    </div>
-                  </div>
+              <div className="relative">
+                <div className="rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[4/5]">
+                  <img
+                    src={founderPortrait}
+                    alt="Angela Hendrix, Founder of the Hendrix-Kennedy Foundation"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-4 md:-right-8 bg-white rounded-[1.5rem] shadow-xl px-6 py-4 border border-border max-w-[220px]">
+                  <p className="font-serif text-lg font-semibold text-foreground leading-tight">Angela Hendrix</p>
+                  <p className="text-sm text-muted-foreground mt-1">Founder & Executive Director</p>
                 </div>
               </div>
             </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">About Us</p>
+            <FadeIn delay={0.2} className="pt-4 lg:pt-8">
+              <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">About the Foundation</p>
               <h2 className="text-4xl md:text-5xl font-serif mb-6">A bridge between crisis and stability.</h2>
+              <div className="mb-6 pl-5 border-l-4 border-primary/40">
+                <Quote className="w-5 h-5 text-primary/50 mb-2" />
+                <p className="font-serif text-xl italic text-foreground/80 leading-relaxed">
+                  "Meeting immediate needs while cultivating long-term transformation through service, support, and opportunity."
+                </p>
+              </div>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                 The Hendrix-Kennedy Foundation is committed to helping people heal from hardship, build practical skills, and rise into sustainable success. We believe that with the right support, every individual has the capacity to transform their circumstances.
               </p>
+              <div className="grid grid-cols-3 gap-4 mb-8 pb-8 border-b border-border">
+                <div>
+                  <p className="font-serif text-2xl text-primary font-bold">501(c)(3)</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1">Public Charity</p>
+                </div>
+                <div>
+                  <p className="font-serif text-2xl text-primary font-bold">4</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1">Service Areas</p>
+                </div>
+                <div>
+                  <p className="font-serif text-2xl text-primary font-bold">6</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1">Core Values</p>
+                </div>
+              </div>
               <Button size="lg" className="rounded-full font-semibold px-8" onClick={() => scrollTo("contact")} data-testid="button-about-contact">
                 Contact Us
               </Button>
