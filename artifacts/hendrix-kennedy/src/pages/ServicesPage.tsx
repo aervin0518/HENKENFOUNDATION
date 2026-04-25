@@ -62,7 +62,7 @@ function VideoPlayer({ src }: { src: string }) {
 
   return (
     <div
-      className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-stone-900 aspect-video cursor-pointer group"
+      className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-stone-900 aspect-[9/16] max-w-sm mx-auto cursor-pointer group"
       onClick={toggle}
     >
       <video
@@ -130,7 +130,7 @@ export default function ServicesPage() {
 
       <section className="py-24 bg-accent/30">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             <FadeIn>
               <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">Hear from Angela</p>
               <h2 className="text-3xl md:text-4xl font-serif mb-6">The heart behind the work.</h2>
