@@ -1,0 +1,237 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { HeartHandshake, HandHeart, GraduationCap, Users, Shirt, Utensils, ArrowRight, Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
+
+export default function HendrixKennedyFoundationWebsite() {
+  const [email, setEmail] = useState("");
+
+  const serviceAreas = [
+    {
+      icon: <HandHeart className="w-7 h-7" />,
+      title: "Community Support Services",
+      items: ["Food assistance", "Clothing assistance", "Emergency resource referrals", "Holiday outreach programs"],
+    },
+    {
+      icon: <GraduationCap className="w-7 h-7" />,
+      title: "Education & Life Skills",
+      items: ["Financial literacy", "Job readiness & resume help", "Interview preparation", "Personal development workshops"],
+    },
+    {
+      icon: <HeartHandshake className="w-7 h-7" />,
+      title: "Women & Family Empowerment",
+      items: ["Confidence rebuilding", "Trauma recovery support referrals", "Leadership development", "Mentorship opportunities"],
+    },
+    {
+      icon: <Users className="w-7 h-7" />,
+      title: "Youth & Community Enrichment",
+      items: ["Character development", "Leadership training", "Community service initiatives"],
+    },
+  ];
+
+  const values = ["Compassion", "Empowerment", "Integrity", "Community", "Transformation", "Hope"];
+
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-950">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-stone-200">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+          <a href="#home" className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-700 text-white grid place-items-center font-bold">HK</div>
+            <div className="leading-tight">
+              <p className="font-bold text-lg">Hendrix-Kennedy Foundation</p>
+              <p className="text-xs text-stone-500">Helping People Heal, Build, and Rise</p>
+            </div>
+          </a>
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
+            <a href="#mission" className="hover:text-emerald-700">Mission</a>
+            <a href="#services" className="hover:text-emerald-700">Services</a>
+            <a href="#donate" className="hover:text-emerald-700">Donate</a>
+            <a href="#about" className="hover:text-emerald-700">About</a>
+            <a href="#contact" className="hover:text-emerald-700">Contact</a>
+          </nav>
+          <Button className="rounded-2xl bg-emerald-700 hover:bg-emerald-800" asChild>
+            <a href="#donate">Give / Partner</a>
+          </Button>
+        </div>
+      </header>
+
+      <main id="home">
+        <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-800 to-stone-900 text-white">
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_white,_transparent_30%)]" />
+          <div className="max-w-7xl mx-auto px-4 py-20 md:py-28 relative grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm mb-5">
+                <ShieldCheck className="w-4 h-4" /> 501(c)(3) Public Charity • Contributions are tax-deductible
+              </p>
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                Helping People <span className="text-emerald-200">Heal, Build,</span> and Rise.
+              </h1>
+              <p className="mt-6 text-lg md:text-xl text-emerald-50 leading-relaxed max-w-2xl">
+                The Hendrix-Kennedy Foundation strengthens individuals, families, and communities by providing essential resources, life-skills education, empowerment programs, and pathways to sustainable success.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button size="lg" className="rounded-2xl bg-white text-emerald-900 hover:bg-emerald-50" asChild>
+                  <a href="#services">Get Support</a>
+                </Button>
+                <Button size="lg" variant="outline" className="rounded-2xl border-white text-white hover:bg-white hover:text-emerald-900" asChild>
+                  <a href="#donate">Donate or Volunteer</a>
+                </Button>
+              </div>
+            </div>
+            <div className="bg-white/10 rounded-[2rem] p-5 shadow-2xl ring-1 ring-white/20">
+              <div className="aspect-[4/3] rounded-[1.5rem] bg-white/20 grid place-items-center text-center p-8">
+                <div>
+                  <Utensils className="w-12 h-12 mx-auto mb-4 text-emerald-100" />
+                  <Shirt className="w-12 h-12 mx-auto mb-4 text-emerald-100" />
+                  <p className="font-semibold text-xl">Community care that meets immediate needs and builds long-term stability.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mission" className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-3 gap-6">
+            <Card className="rounded-3xl border-stone-200 shadow-sm">
+              <CardHeader><CardTitle>Mission</CardTitle></CardHeader>
+              <CardContent><p className="text-stone-600 leading-relaxed">To strengthen individuals, families, and communities by providing essential resources, life-skills education, empowerment programs, and pathways to sustainable success.</p></CardContent>
+            </Card>
+            <Card className="rounded-3xl border-stone-200 shadow-sm">
+              <CardHeader><CardTitle>Vision</CardTitle></CardHeader>
+              <CardContent><p className="text-stone-600 leading-relaxed">To build thriving communities where every person has access to the tools, resources, confidence, and support needed to live with dignity, purpose, and economic stability.</p></CardContent>
+            </Card>
+            <Card className="rounded-3xl border-stone-200 shadow-sm">
+              <CardHeader><CardTitle>Purpose</CardTitle></CardHeader>
+              <CardContent><p className="text-stone-600 leading-relaxed">We serve as a bridge between crisis and stability by helping people move from survival mode into growth, healing, and self-sufficiency.</p></CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="py-14 bg-emerald-50">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold">What We Stand For</h2>
+              <p className="mt-4 text-stone-600">Our work is rooted in dignity, practical support, and the belief that every person can rebuild and rise.</p>
+            </div>
+            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+              {values.map((value) => (
+                <div key={value} className="rounded-2xl bg-white px-5 py-4 text-center font-semibold shadow-sm border border-emerald-100">
+                  {value}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="max-w-3xl">
+              <p className="text-emerald-700 font-semibold">Primary Areas of Service</p>
+              <h2 className="text-3xl md:text-5xl font-bold mt-2">Practical help. Life skills. Community transformation.</h2>
+              <p className="mt-4 text-stone-600 leading-relaxed">We meet immediate needs while creating pathways toward confidence, stability, leadership, and long-term growth.</p>
+            </div>
+            <div className="mt-10 grid md:grid-cols-2 gap-6">
+              {serviceAreas.map((area) => (
+                <Card key={area.title} className="rounded-3xl border-stone-200 shadow-sm hover:shadow-md transition-shadow">
+                  <CardHeader>
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 grid place-items-center mb-3">{area.icon}</div>
+                    <CardTitle>{area.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2 text-stone-600">
+                      {area.items.map((item) => <li key={item}>• {item}</li>)}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="donate" className="py-16 bg-stone-950 text-white">
+          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <p className="text-emerald-300 font-semibold">Your gift helps people move from crisis to stability.</p>
+              <h2 className="text-3xl md:text-5xl font-bold mt-2">Give, volunteer, or partner with the Foundation.</h2>
+              <p className="mt-5 text-stone-300 leading-relaxed">The Foundation is recognized as tax-exempt under IRS Section 501(c)(3), classified as a public charity, and contributions are tax-deductible.</p>
+              <div className="mt-7 flex flex-wrap gap-4">
+                <Button size="lg" className="rounded-2xl bg-emerald-600 hover:bg-emerald-700" asChild><a href="#contact">Donate Now</a></Button>
+                <Button size="lg" variant="outline" className="rounded-2xl border-white text-white hover:bg-white hover:text-stone-950" asChild><a href="#contact">Become a Partner</a></Button>
+              </div>
+            </div>
+            <Card className="rounded-3xl bg-white text-stone-950">
+              <CardHeader><CardTitle>Tax-Exempt Organization Details</CardTitle></CardHeader>
+              <CardContent className="space-y-3 text-stone-700">
+                <p><strong>Organization:</strong> Hendrix-Kennedy Foundation</p>
+                <p><strong>Employer ID:</strong> 87-2695187</p>
+                <p><strong>Status:</strong> 501(c)(3) Public Charity</p>
+                <p><strong>Contribution Deductibility:</strong> Yes</p>
+                <p><strong>Effective Date:</strong> September 21, 2021</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section id="about" className="py-16 bg-emerald-50">
+          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+            <div className="rounded-[2rem] bg-white p-6 shadow-sm border border-emerald-100">
+              <div className="aspect-[4/3] rounded-[1.5rem] bg-stone-200 grid place-items-center text-stone-500 text-center p-8">Add foundation, community outreach, or founder image here</div>
+            </div>
+            <div>
+              <p className="text-emerald-700 font-semibold">About the Foundation</p>
+              <h2 className="text-3xl md:text-5xl font-bold mt-2">A bridge between crisis and stability.</h2>
+              <p className="mt-5 text-stone-700 leading-relaxed">The Hendrix-Kennedy Foundation is committed to meeting immediate needs while cultivating long-term transformation through service, support, and opportunity. Our programs are designed to help people heal from hardship, build practical skills, and rise into sustainable success.</p>
+              <div className="mt-7 grid sm:grid-cols-3 gap-3">
+                <div className="rounded-2xl bg-white p-4 text-center shadow-sm"><p className="font-bold text-2xl">501(c)(3)</p><p className="text-sm text-stone-500">Public Charity</p></div>
+                <div className="rounded-2xl bg-white p-4 text-center shadow-sm"><p className="font-bold text-2xl">4</p><p className="text-sm text-stone-500">Service Areas</p></div>
+                <div className="rounded-2xl bg-white p-4 text-center shadow-sm"><p className="font-bold text-2xl">6</p><p className="text-sm text-stone-500">Core Values</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold">Contact the Foundation</h2>
+              <p className="mt-4 text-stone-600 leading-relaxed">Reach out for support, volunteer opportunities, donations, community partnerships, or program information.</p>
+              <div className="mt-7 space-y-4 text-stone-700">
+                <p className="flex items-center gap-3"><Mail className="w-5 h-5 text-emerald-700" /> info@hendrixkennedyfoundation.org</p>
+                <p className="flex items-center gap-3"><Phone className="w-5 h-5 text-emerald-700" /> (555) 555-5555</p>
+                <p className="flex items-center gap-3"><MapPin className="w-5 h-5 text-emerald-700" /> Humble, Texas • Arkansas Outreach</p>
+              </div>
+              <form onSubmit={(e) => { e.preventDefault(); setEmail(""); }} className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Input type="email" required placeholder="Email for updates" value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-2xl" />
+                <Button className="rounded-2xl bg-emerald-700 hover:bg-emerald-800">Stay Updated <ArrowRight className="w-4 h-4 ml-2" /></Button>
+              </form>
+            </div>
+            <Card className="rounded-3xl border-stone-200 shadow-sm">
+              <CardHeader><CardTitle>Send a Message</CardTitle></CardHeader>
+              <CardContent>
+                <form className="space-y-4">
+                  <Input placeholder="Full name" className="rounded-2xl" />
+                  <Input type="email" placeholder="Email address" className="rounded-2xl" />
+                  <Input placeholder="Reason for contacting" className="rounded-2xl" />
+                  <Textarea placeholder="How can the Foundation help?" className="rounded-2xl min-h-[140px]" />
+                  <Button className="w-full rounded-2xl bg-emerald-700 hover:bg-emerald-800">Submit Message</Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-stone-950 text-stone-300 py-10">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-5">
+          <div>
+            <p className="font-bold text-white">Hendrix-Kennedy Foundation</p>
+            <p className="text-sm">Helping People Heal, Build, and Rise</p>
+          </div>
+          <p className="text-sm">© {new Date().getFullYear()} Hendrix-Kennedy Foundation. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
