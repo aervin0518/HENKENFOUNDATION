@@ -18,6 +18,7 @@ function NavLink({ href, label, onClick }: { href: string; label: string; onClic
   return (
     <Link href={href} onClick={onClick}>
       <span
+        onClick={onClick}
         className={`
           relative py-1 text-sm font-medium transition-colors duration-200 cursor-pointer
           ${isActive ? "text-primary" : "text-muted-foreground hover:text-primary"}
@@ -110,7 +111,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {mobileOpen && (
           <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
             <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
-              {navLinks.map((link) => (
+              {navLinks.filter((link) => link.href !== "/donate").map((link) => (
                 <MobileNavLink key={link.href} href={link.href} label={link.label} onClick={closeMobile} />
               ))}
               <Link href="/donate" onClick={closeMobile}>
