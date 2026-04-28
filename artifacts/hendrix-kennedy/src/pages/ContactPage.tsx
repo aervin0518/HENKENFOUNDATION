@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import logoWht from "@assets/henken_logo_png_wht_1777387630321.png";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -23,8 +24,20 @@ export default function ContactPage() {
   const [newsletterSuccess, setNewsletterSuccess] = useState(false);
 
   return (
-    <section className="py-24 bg-stone-100 min-h-[80vh]">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+    <section className="relative py-24 bg-stone-100 min-h-[80vh] overflow-hidden">
+      {/* Gold logo watermark — background decoration */}
+      <img
+        src={logoWht}
+        alt=""
+        aria-hidden="true"
+        className="absolute top-1/2 -translate-y-1/2 -right-20 w-[480px] md:w-[560px] pointer-events-none select-none"
+        style={{
+          opacity: 0.07,
+          filter: "brightness(0) sepia(1) saturate(400%) hue-rotate(5deg) brightness(0.6)",
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 relative z-10">
         <FadeIn>
           <h1 className="text-5xl md:text-6xl font-serif mb-6">Get in touch</h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">

@@ -1,5 +1,6 @@
 import React from "react";
 import heroImage from "@assets/FB_IMG_1731855813844_1777142747263.jpg";
+import logoWht from "@assets/henken_logo_png_wht_1777387630321.png";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -59,6 +60,18 @@ export default function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-transparent" />
         </div>
+
+        {/* Gold logo watermark — top right */}
+        <img
+          src={logoWht}
+          alt=""
+          aria-hidden="true"
+          className="absolute top-6 right-6 z-10 w-36 md:w-48 pointer-events-none select-none"
+          style={{
+            opacity: 0.22,
+            filter: "sepia(1) saturate(400%) hue-rotate(5deg) brightness(1.1)",
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
           <FadeIn className="max-w-3xl">
