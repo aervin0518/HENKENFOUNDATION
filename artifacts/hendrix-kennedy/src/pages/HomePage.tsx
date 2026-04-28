@@ -100,6 +100,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Scrolling marquee strip */}
+      <div className="overflow-hidden bg-stone-950 border-y border-stone-800 py-3.5 select-none">
+        <div className="marquee-track flex whitespace-nowrap w-max">
+          {[...Array(10)].map((_, i) => (
+            <span key={i} className="flex items-center">
+              <span className="mx-6 text-xs font-bold tracking-[0.25em] uppercase text-primary">Hendrix-Kennedy Foundation</span>
+              <span className="text-stone-700 text-lg">◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-6">
           <FadeIn>

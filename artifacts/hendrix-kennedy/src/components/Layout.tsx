@@ -110,6 +110,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
         {mobileOpen && (
           <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
+            <div className="px-6 pt-5 pb-3 border-b border-border/40">
+              <p className="font-serif text-xl font-semibold text-foreground leading-tight">Hendrix-Kennedy Foundation</p>
+              <p className="text-[10px] font-bold text-primary uppercase tracking-[0.25em] mt-1">Helping People Heal, Build, and Rise</p>
+            </div>
             <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
               {navLinks.filter((link) => link.href !== "/donate").map((link) => (
                 <MobileNavLink key={link.href} href={link.href} label={link.label} onClick={closeMobile} />

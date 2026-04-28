@@ -93,8 +93,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 bg-accent/30">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-24 bg-accent/30 relative overflow-hidden">
+        {/* Oversized ghost text */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+          <p className="font-serif font-bold text-[10vw] text-foreground/[0.04] whitespace-nowrap leading-none tracking-tight">
+            HENDRIX-KENNEDY
+          </p>
+        </div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <FadeIn delay={0.1} className="order-2 lg:order-1">
               <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-4">Meet the Founder</p>

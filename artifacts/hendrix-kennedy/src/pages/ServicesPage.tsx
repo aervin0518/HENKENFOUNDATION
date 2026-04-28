@@ -137,6 +137,13 @@ export default function ServicesPage() {
             </motion.div>
           </div>
 
+          {/* Brand divider */}
+          <div className="flex items-center gap-4 my-3">
+            <div className="h-px flex-1 bg-stone-800" />
+            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary shrink-0">Hendrix-Kennedy Foundation</span>
+            <div className="h-px flex-1 bg-stone-800" />
+          </div>
+
           {/* Bottom strip of 4 */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
             {[css4, css5, css6, css7].map((src, i) => (
