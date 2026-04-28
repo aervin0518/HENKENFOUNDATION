@@ -5,6 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HeartHandshake, HandHeart, GraduationCap, Users, ArrowRight } from "lucide-react";
 import angelaEvent from "@assets/FB_IMG_1725498350753_1777143370938.jpg";
+import css1 from "@assets/IMG_20260427_161809_1777387031991.jpg";
+import css2 from "@assets/IMG_20260427_161814_1777387031992.jpg";
+import css3 from "@assets/IMG_20260427_161819_1777387031993.jpg";
+import css4 from "@assets/IMG_20260427_161837_1777387031994.jpg";
+import css5 from "@assets/IMG_20260427_161843_1777387031995.jpg";
+import css6 from "@assets/IMG_20260427_161852_1777387031996.jpg";
+import css7 from "@assets/IMG_20260427_161858_1777387031996.jpg";
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) => (
   <motion.div
@@ -83,6 +90,78 @@ export default function ServicesPage() {
               </FadeIn>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Community Support Services — photo showcase */}
+      <section className="bg-stone-950 py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn className="mb-12">
+            <p className="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Community Support Services</p>
+            <h2 className="text-4xl md:text-5xl font-serif text-stone-50 max-w-2xl leading-tight">
+              Showing up for our community — every time.
+            </h2>
+          </FadeIn>
+
+          {/* Editorial grid: large feature + 2 stacked */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+            <motion.div
+              className="md:col-span-2 rounded-[2rem] overflow-hidden aspect-[4/3] md:aspect-auto md:row-span-2"
+              style={{ minHeight: "420px" }}
+              initial={{ opacity: 0, scale: 0.97 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+            >
+              <img src={css1} alt="Community outreach event" className="w-full h-full object-cover" />
+            </motion.div>
+
+            <motion.div
+              className="rounded-[2rem] overflow-hidden aspect-[4/3]"
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            >
+              <img src={css2} alt="Community support in action" className="w-full h-full object-cover" />
+            </motion.div>
+
+            <motion.div
+              className="rounded-[2rem] overflow-hidden aspect-[4/3]"
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            >
+              <img src={css3} alt="Volunteers serving the community" className="w-full h-full object-cover" />
+            </motion.div>
+          </div>
+
+          {/* Bottom strip of 4 */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+            {[css4, css5, css6, css7].map((src, i) => (
+              <motion.div
+                key={i}
+                className="rounded-[1.5rem] overflow-hidden aspect-square"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
+              >
+                <img src={src} alt={`Community support moment ${i + 4}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Pull quote */}
+          <FadeIn delay={0.2}>
+            <div className="border-l-4 border-primary pl-8 max-w-2xl">
+              <p className="font-serif text-2xl italic text-stone-200 leading-relaxed mb-4">
+                "We believe that practical help and heartfelt compassion can change the trajectory of a family — one interaction at a time."
+              </p>
+              <p className="text-sm text-stone-500 uppercase tracking-widest font-medium">— Angela Hendrix, Founder</p>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
