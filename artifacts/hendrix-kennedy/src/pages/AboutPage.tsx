@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Quote, MapPin } from "lucide-react";
+import { ShieldCheck, Quote, MapPin, ArrowRight } from "lucide-react";
 import founderPortrait from "@assets/IMG_9171.JPG";
 import founderCasual from "@assets/IMG_9173_1777134807245.JPG";
 import founderStanding from "@assets/Screenshot_20250628_122546_Photos.jpg";
@@ -122,6 +122,13 @@ export default function AboutPage() {
                   <p className="font-serif font-semibold text-foreground">Angela Hendrix</p>
                   <p className="text-sm text-muted-foreground">Founder & Executive Director, Hendrix-Kennedy Foundation</p>
                 </div>
+              </div>
+              <div className="mt-8">
+                <Link href="/about/angela">
+                  <Button className="rounded-full font-semibold px-8 hover:scale-105 transition-transform duration-200">
+                    Read Angela's Full Bio <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
             </FadeIn>
 

@@ -8,6 +8,7 @@ import HomePage from "@/pages/HomePage";
 import MissionPage from "@/pages/MissionPage";
 import ServicesPage from "@/pages/ServicesPage";
 import AboutPage from "@/pages/AboutPage";
+import AngelaBioPage from "@/pages/AngelaBioPage";
 import DonatePage from "@/pages/DonatePage";
 import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/not-found";
@@ -22,6 +23,7 @@ function Router() {
         <Route path="/mission" component={MissionPage} />
         <Route path="/services" component={ServicesPage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/about/angela" component={AngelaBioPage} />
         <Route path="/donate" component={DonatePage} />
         <Route path="/contact" component={ContactPage} />
         <Route component={NotFound} />
